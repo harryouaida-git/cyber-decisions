@@ -7,436 +7,61 @@
 <meta name="description" content="Choose how to respond to a workplace cyber incident. An interactive learning activity for VU23219.">
 <title>Cyber Decisions | VU23219</title>
 <style>
-:root {
-  color-scheme: light;
-  --ink: #162320;
-  --subtle: #465850;
-  --canvas: #edf2ef;
-  --paper: #fbfdfb;
-  --dark: #101e1c;
-  --line: #cad6ce;
-  --green: #bdf486;
-  --deep-green: #24513b;
-  font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
-  color: var(--ink);
-  background: var(--canvas);
+
+:root {color-scheme:light; font-family:system-ui,sans-serif; color:#162320; background:#edf2ef;}
+* {box-sizing:border-box;}
+body {margin:0;}
+.masthead {background:#101e1c;color:#fff;}
+.mast-inner {max-width:58rem;margin:auto;padding:1rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+.mast-inner a {color:#f1ffe7;text-underline-offset:.18em;}
+.brand {font-weight:750;}
+nav {display:flex;gap:1rem;}
+.page {max-width:56rem;margin:0 auto;padding:clamp(.8rem,4vw,2.5rem) 1rem;}
+.canvas-scene {background:#fbfdfb;border:1px solid #cad6ce;border-radius:1rem;padding:clamp(1rem,4vw,2.25rem);margin-bottom:1rem;scroll-margin-top:1rem;}
+h1 {font-size:clamp(1.75rem,4vw,3rem);line-height:1.1;margin:0 0 1rem;letter-spacing:-.025em;}
+h2 {font-size:1.35rem;}
+p,li,dt,dd,td,th {line-height:1.55;}
+.canvas-scene a {color:#24513b;text-underline-offset:.16em;}
+.canvas-scene ul {padding-left:1.4rem;}
+.canvas-scene ul > li {margin-block:.7rem;padding:.7rem;border:1px solid #a8bdb0;border-radius:.55rem;}
+.canvas-scene ul > li > p {margin:0;}
+.canvas-scene table {font-size:.95rem;}
+.canvas-scene th,.canvas-scene td {vertical-align:top;border-bottom:1px solid #cad6ce;overflow-wrap:anywhere;}
+.canvas-scene caption {text-align:left;font-weight:700;padding-block:.65rem;}
+:focus-visible {outline:3px solid #138151;outline-offset:4px;}
+@supports selector(:has(*)) {
+  .canvas-scene:not(:first-child):not(:target) {display:none;}
+  .page:has(.canvas-scene:target) .canvas-scene:first-child:not(:target) {display:none;}
 }
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
-h1, h2, h3, p { margin-top: 0; }
-h1, h2, h3 { line-height: 1.1; letter-spacing: -.032em; }
-h1 { font-size: clamp(2.15rem, 5vw, 4rem); margin-bottom: 1rem; }
-h2 { font-size: clamp(1.25rem, 2.5vw, 1.75rem); margin-bottom: .7rem; }
-p { line-height: 1.65; margin-bottom: 1rem; }
-button { font: inherit; cursor: pointer; }
-button, a { -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: 3px solid #138151; outline-offset: 4px; }
-[tabindex="-1"]:focus { outline: none; }
-.skip { position: fixed; left: 1rem; top: 1rem; z-index: 5; transform: translateY(-200%); background: white; color: var(--ink); padding: .8rem; }
-.skip:focus { transform: none; }
-.masthead { background: var(--dark); color: white; border-bottom: 1px solid #344742; }
-.mast-inner, footer { max-width: 1160px; margin: auto; width: 100%; padding: 0 clamp(1rem, 4vw, 2rem); }
-.mast-inner { min-height: 4.5rem; display: flex; gap: .6rem; justify-content: space-between; align-items: center; flex-wrap: wrap; }
-.brand, nav button { border: 0; background: transparent; color: inherit; }
-.brand { display: inline-flex; align-items: center; gap: .65rem; font-weight: 750; font-size: 1.05rem; padding: .4rem 0; }
-.brand-icon { display: grid; place-items: center; width: 2rem; aspect-ratio: 1; border: 1px solid #556c5f; border-radius: 8px; color: var(--green); }
-nav { display: flex; gap: .25rem; }
-nav button { font-size: .9rem; padding: .55rem .8rem; border-radius: .45rem; color: #d0dbd4; }
-nav button:hover, nav button[aria-current] { background: #2b4237; color: #f1ffe7; }
-.page { width: min(100%, 1160px); margin: 0 auto; padding: clamp(1rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2rem); flex: 1; }
-.eyebrow { color: var(--deep-green); font-size: .875rem; font-weight: 750; letter-spacing: .085em; text-transform: uppercase; margin-bottom: .85rem; }
-.hero { display: grid; grid-template-columns: 1.14fr .86fr; overflow: hidden; min-height: 410px; background: var(--dark); color: white; border: 1px solid #314740; border-radius: 1.1rem; }
-.hero-copy { padding: clamp(1.6rem, 5.7vw, 4rem); padding-right: clamp(1rem, 3vw, 2rem); align-self: center; }
-.hero .eyebrow { color: var(--green); }
-.hero h1 { font-size: clamp(3rem, 7vw, 5.5rem); line-height: .96; max-width: 9ch; margin-bottom: 1.3rem; letter-spacing: -.065em; }
-.intro { color: #d3dfd7; max-width: 53ch; margin-bottom: 1.6rem; }
-.primary, .quiet { min-height: 44px; border-radius: .55rem; font-weight: 700; padding: .7rem 1rem; }
-.primary { border: 1px solid #8dce59; color: #182814; background: var(--green); }
-.primary:hover { background: #d5ffa9; }
-.primary span { margin-right: .4rem; font-size: .75em; }
-.quiet { background: transparent; color: var(--deep-green); border: 1px solid transparent; }
-.quiet:hover { text-decoration: underline; }
-.hero .quiet { color: #d8e7db; }
-.hero-art { position: relative; overflow: hidden; min-height: 240px; background: radial-gradient(ellipse at 50% 46%, #315448, #172b26 59%, #13231f 87%); isolation: isolate; }
-.hero-art::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(#aee8a516 1px, transparent 1px), linear-gradient(90deg,#aee8a516 1px, transparent 1px); background-size: 24px 24px; mask-image: radial-gradient(ellipse, #000 28%, transparent 91%); }
-.rings { position: absolute; display: grid; place-items: center; inset: 0; }
-.rings i { grid-area: 1 / 1; border: 1px solid #9ade8b59; border-radius: 50%; aspect-ratio: 1; width: 49%; }
-.rings i:nth-child(2) { width: 65%; border-style: dashed; }
-.rings i:nth-child(3) { width: 83%; opacity: .65; }
-.factory { position: absolute; left: 50%; top: 53%; transform: translate(-50%,-50%); width: 39%; height: 23%; background: linear-gradient(136deg,#c6f4b0,#6caa7a); border: 2px solid #d3ffb4; box-shadow: 0 0 35px #adff9666; border-radius: 0 3px 7px 7px; }
-.roof { position: absolute; height: 49%; width: 102%; bottom: 99%; left: -1%; background: #b9efa0; clip-path: polygon(0 100%,0 10%,33% 62%,33% 10%,66% 62%,66% 10%,100% 62%,100% 100%); }
-.windows { display: flex; gap: 8%; position: absolute; top: 25%; left: 10%; width: 64%; height: 23%; }
-.windows i, .door { background: #294b3d; }
-.windows i { width: 24%; border-radius: 1px; }
-.door { width: 18%; height: 51%; position: absolute; bottom: 0; right: 10%; }
-.pin { display: grid; place-items: center; position: absolute; z-index: 1; width: 2.6rem; aspect-ratio: 1; border: 1px solid #a0cc8b; border-radius: .7rem; background: #1a352a; color: #d4ffae; font: 700 1.15rem system-ui; box-shadow: 0 3px 16px #101e1c; }
-.pin-mail { top: 25%; left: 21%; }
-.pin-alert { top: 22%; right: 19%; color: #ffe39c; border-color: #d8aa5e; }
-.pin-data { bottom: 23%; right: 17%; }
-.art-label { position: absolute; bottom: 1.25rem; left: 1.35rem; color: #c3d6c8; font-size: .78rem; letter-spacing: .06em; }
-.art-label span { display: inline-block; width: .55rem; height: .55rem; border-radius: 100%; background: var(--green); margin-right: .5rem; }
-.facts { margin: 1rem 0; display: grid; grid-template-columns: 1.25fr 1fr 1fr; border: 1px solid var(--line); border-radius: .8rem; background: var(--paper); }
-.facts div { padding: 1rem 1.3rem; }
-.facts div + div { border-left: 1px solid var(--line); }
-.facts dt { color: var(--subtle); font-size: .875rem; }
-.facts dd { margin: .2rem 0 0; font-weight: 730; }
-.brief { display: grid; grid-template-columns: 1fr 1.35fr; gap: 1rem; padding: 1rem .25rem .25rem; }
-.brief p:last-child { color: var(--subtle); }
-.play-layout { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
-.panel, .incident-log, .guide-section { background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1rem, 4vw, 2rem); }
-.panel h1 { font-size: clamp(2rem, 4.5vw, 3.4rem); }
-.case-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem .9rem; font-weight: 700; }
-.case-bar span:last-child { color: var(--subtle); }
-.progress { display: flex; gap: .45rem; margin: .85rem 0 1.7rem; }
-.progress i { flex: 1; background: #dbe5dd; height: .35rem; border-radius: 1rem; }
-.progress .filled { background: #397649; }
-.timestamp { margin-bottom: .5rem; }
-.scene-story, .ending p, .incident-log p { color: var(--subtle); }
-.prompt { margin-top: 1.4rem; font-size: 1.25rem; }
-.choices { display: grid; gap: .7rem; }
-.choices button { text-align: left; background: white; border: 1px solid #a8bdb0; border-radius: .7rem; padding: .85rem; display: flex; gap: .8rem; align-items: start; color: inherit; }
-.choices button:hover { background: #eef9e9; border-color: #42765b; }
-.choice-letter { background: #e8f2e9; border-radius: .4rem; width: 2rem; aspect-ratio: 1; flex: none; display: grid; place-items: center; font-weight: 750; color: var(--deep-green); }
-.choices strong, .choices small { display: block; }
-.choices small { color: var(--subtle); font-size: .92rem; margin-top: .2rem; }
-.feedback, .reflection { background: #eaf4e8; border: 1px solid #b8cfb5; border-radius: .75rem; padding: 1rem; margin: 1.15rem 0; }
-.lesson { font-weight: 680; }
-.incident-log { padding: 1.15rem; }
-.incident-log ol { padding-left: 1.3rem; margin: 1rem 0; }
-.incident-log li + li { border-top: 1px solid var(--line); padding-top: .75rem; }
-.incident-log li time, .incident-log li strong { display: block; }
-.incident-log li time { color: var(--deep-green); font-weight: 750; margin-bottom: .25rem; }
-.incident-log .quiet { padding-inline: 0; text-align: left; }
-.guide-header { background: var(--dark); color: white; padding: clamp(1.2rem, 4vw, 2.7rem); border-radius: 1rem; }
-.guide-header p:last-child { max-width: 72ch; color: #d3dfd7; margin-bottom: 0; }
-.guide-header .eyebrow { color: var(--green); }
-.guide-section { margin-top: 1rem; }
-.map-head, .map-list li { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr) minmax(0, 1.25fr); gap: 1.25rem; }
-.map-head { color: var(--subtle); font-size: .875rem; font-weight: 750; padding: .65rem 0; }
-.map-list { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
-.map-list li > div { position: relative; padding: .8rem; border-radius: .6rem; }
-.map-list p { margin: .3rem 0 0; line-height: 1.5; }
-.threat { background: #f2edde; color: #493a1d; display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
-.threat span { font-size: 1.3rem; }
-.impact { background: #18362c; color: white; }
-.defence { background: #e3f3db; }
-.impact::before, .impact::after { content: "➜"; position: absolute; top: 50%; transform: translateY(-50%); color: #426652; }
-.impact::before { left: -1.15rem; }
-.impact::after { right: -1.1rem; transform: translateY(-50%) rotate(180deg); }
-.cia-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .65rem; }
-.cia-grid article { border: 1px solid #c1d7c3; background: #f2f8f0; padding: 1rem; border-radius: .7rem; }
-.cia-grid span { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 100%; background: #244737; color: #eaffde; font-weight: 750; margin-bottom: .75rem; }
-.cia-grid h3 { margin-bottom: .5rem; }
-.cia-grid p { margin-bottom: 0; }
-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; color: var(--subtle); font-size: .875rem; padding-bottom: 1.4rem; padding-top: .8rem; }
-footer div { display: flex; flex-wrap: wrap; gap: .35rem .65rem; }
-footer p { margin: 0; }
-@media (max-width: 760px) {
-  .hero, .play-layout, .brief { grid-template-columns: 1fr; }
-  .hero-copy { padding-right: clamp(1.6rem, 5.7vw, 4rem); }
-  .hero-art { min-height: 255px; }
-  .rings i { width: 150px; }
-  .rings i:nth-child(2) { width: 190px; }
-  .rings i:nth-child(3) { width: 230px; }
-  .factory { max-width: 130px; }
-  .brief { gap: .3rem; }
-}
-@media (max-width: 550px) {
-  .mast-inner { padding-block: .5rem; }
-  .facts, .cia-grid, .map-list li { grid-template-columns: 1fr; }
-  .facts div { padding: .65rem 1rem; }
-  .facts div + div { border-left: 0; border-top: 1px solid var(--line); }
-  .map-head, .impact::before, .impact::after { display: none; }
-  .map-list li { gap: .3rem; border: 1px solid var(--line); border-radius: .75rem; padding: .4rem; }
-  .defence strong::before { content: "Defence · "; }
-}
-.layered-map {
-  margin: 1.2rem 0;
-  background: #e3f3db;
-  border: 1px solid #a9c6ac;
-  border-radius: 1rem;
-  padding: 1rem;
-}
-.outer-layer { display: flex; justify-content: space-around; flex-wrap: wrap; gap: .45rem; margin-bottom: .85rem; }
-.outer-layer span { background: #244737; color: white; border-radius: 2rem; padding: .35rem .75rem; font-size: .875rem; font-weight: 700; }
-.inner-layer {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr 1fr;
-  grid-template-areas: "phishing . malware" "ransomware core insider" ". dos .";
-  align-items: center;
-  gap: .8rem;
-  border: 1px dashed #94ac98;
-  border-radius: .75rem;
-  background: #f9fcf8;
-  padding: 1rem;
-}
-.orbit { position: relative; text-align: center; padding: .45rem; background: #f2edde; color: #493a1d; border-radius: .45rem; font-size: .875rem; font-weight: 700; }
-.orbit span { margin-right: .25rem; }
-.orbit::after { position: absolute; color: #426652; font-size: 1.13rem; }
-.orbit-phishing { grid-area: phishing; }
-.orbit-malware { grid-area: malware; }
-.orbit-ransomware { grid-area: ransomware; }
-.orbit-insider { grid-area: insider; }
-.orbit-dos { grid-area: dos; }
-.orbit-phishing::after { content: "↘"; right: -.85rem; bottom: -.65rem; }
-.orbit-malware::after { content: "↙"; left: -.85rem; bottom: -.65rem; }
-.orbit-ransomware::after { content: "›"; right: -.62rem; }
-.orbit-insider::after { content: "‹"; left: -.62rem; }
-.orbit-dos::after { content: "↑"; left: 50%; bottom: calc(100% - .12rem); transform: translateX(-50%); }
-.organisation { grid-area: core; background: #18362c; color: white; text-align: center; border-radius: .65rem; padding: .8rem .35rem; }
-.organisation strong, .organisation span { display: block; }
-.organisation span { margin-top: .3rem; font-size: .875rem; }
-@media (max-width: 550px) { .layered-map { display: none; } }
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="masthead"><div class="mast-inner">
-<button type="button" class="brand" id="home"><span class="brand-icon" aria-hidden="true">◈</span> Cyber Decisions</button>
-<nav aria-label="Main navigation"><button type="button" data-view="story" aria-current="page">Scenario</button><button type="button" data-view="guide">Threat guide</button></nav>
+<header id="canvas-header" class="masthead"><div class="mast-inner">
+<a class="brand" href="#vu23219-dispatch-start">Cyber Decisions</a>
+<nav aria-label="Main navigation"><a href="#vu23219-dispatch-start">Scenario</a><a href="#vu23219-dispatch-guide">Threat guide</a></nav>
 </div></header>
-<main class="page" id="main" tabindex="-1">
-<section id="story" aria-label="Scenario">
-<div id="activity"></div>
-</section>
-<section id="guide" hidden aria-labelledby="guide-title">
-<div class="guide-header"><p class="eyebrow">VU23219 / FIELD GUIDE</p><h1 id="guide-title" tabindex="-1">The modern cyber threat environment</h1><p>Organised groups can use automation, malware and social engineering in the same incident. Cloud services, mobile devices and remote work give them more places to look for a way in. Smaller organisations face these risks too, even when they have fewer people and tools to defend themselves.</p></div>
-<section class="guide-section" aria-labelledby="map-title">
-<h2 id="map-title">How threats reach a business</h2>
-<p>Threats can reach the same organisation through different routes. Controls work together to protect its systems, data, people and operations.</p>
-<div class="layered-map" aria-hidden="true">
-  <div class="outer-layer"><span>Training</span><span>Monitoring</span><span>Backups</span><span>Access control</span></div>
-  <div class="inner-layer">
-    <div class="orbit orbit-phishing"><span>✉</span> Phishing</div>
-    <div class="orbit orbit-malware"><span>✳</span> Malware</div>
-    <div class="orbit orbit-ransomware"><span>▣</span> Ransomware</div>
-    <div class="orbit orbit-insider"><span>◎</span> Insider threat</div>
-    <div class="orbit orbit-dos"><span>≋</span> Denial of service</div>
-    <div class="organisation"><strong>Organisation</strong><span>Systems · Data<br>People · Operations</span></div>
-  </div>
-</div>
-<p>Follow each row below to see the threat, its impact and the controls that address it.</p>
-<div class="threat-map" aria-label="Threats, organisational impacts and defences">
-<div class="map-head" aria-hidden="true"><span>Threat</span><span>Organisation</span><span>Defences</span></div>
-<ul class="map-list">
-<li><div class="threat"><span aria-hidden="true">✉</span><strong>Phishing</strong></div><div class="impact"><strong>People and accounts</strong><p>A convincing message can trick staff into giving away credentials or sensitive information.</p></div><div class="defence"><strong>Training and access control</strong><p>Practise reporting, verify requests and use phishing-resistant MFA.</p></div></li>
-<li><div class="threat"><span aria-hidden="true">▣</span><strong>Ransomware</strong></div><div class="impact"><strong>Data and operations</strong><p>Files become unusable and dispatch, invoicing or other work can stop. Data theft may also occur.</p></div><div class="defence"><strong>Backups and monitoring</strong><p>Protect backups, test restoration and investigate early alerts.</p></div></li>
-<li><div class="threat"><span aria-hidden="true">✳</span><strong>Malware</strong></div><div class="impact"><strong>Systems and data</strong><p>Malicious software can steal information, change records or damage systems.</p></div><div class="defence"><strong>Monitoring and access control</strong><p>Monitor endpoints, patch software and restrict unnecessary privileges.</p></div></li>
-<li><div class="threat"><span aria-hidden="true">◎</span><strong>Insider threat</strong></div><div class="impact"><strong>People and data</strong><p>A trusted person may misuse access deliberately or expose information by mistake.</p></div><div class="defence"><strong>Training and access control</strong><p>Review permissions, log sensitive actions and limit access to what staff need.</p></div></li>
-<li><div class="threat"><span aria-hidden="true">≋</span><strong>Denial of service</strong></div><div class="impact"><strong>Services and operations</strong><p>A flood of requests can make an online service unavailable to customers and staff.</p></div><div class="defence"><strong>Monitoring and traffic protection</strong><p>Monitor availability and agree on mitigation with your service provider.</p></div></li>
-</ul>
-</div>
-</section>
-<section class="guide-section" aria-labelledby="cia-title">
-<h2 id="cia-title">The CIA triad</h2>
-<div class="cia-grid">
-<article><span aria-hidden="true">C</span><h3>Confidentiality</h3><p>Only authorised people can access information. A stolen account could expose customer and supplier records.</p></article>
-<article><span aria-hidden="true">I</span><h3>Integrity</h3><p>Information stays accurate and protected from unauthorised changes. Tampered dispatch records may send orders to the wrong place.</p></article>
-<article><span aria-hidden="true">A</span><h3>Availability</h3><p>People can use systems and data when needed. Ransomware or denial of service can interrupt essential work.</p></article>
-</div></section>
-<section class="guide-section business"><h2>What the business stands to lose</h2><p>An interruption can delay deliveries, increase recovery costs and damage customer trust. Unauthorised access may also require the organisation to assess its reporting obligations. In VU23219, you practise assessing infrastructure, identifying vulnerabilities and choosing controls that reduce the likelihood and impact of incidents.</p><button type="button" class="primary" data-view="story">Return to scenario</button></section>
-</section>
+<main class="page">
+<section class="canvas-scene panel" id="vu23219-dispatch-start" tabindex="-1" aria-labelledby="vu23219-dispatch-start-title"><h1 id="vu23219-dispatch-start-title">The Dispatch Breach</h1><div style="background:#162e26; color:#ffffff; border-radius:8px; padding:16px 20px; margin:12px 0;"><p><strong>VU23219 · Modern cyber threats</strong></p><p>A supplier email arrives just as the morning dispatch gets underway. You’re the person staff turn to when something feels wrong. Decide what to do and see how your choices affect the business.</p></div><dl><dt><strong>Workplace</strong></dt><dd>Wattle Creek Fabrication</dd><dt><strong>Setting</strong></dt><dd>Regional Victoria</dd><dt><strong>Your role</strong></dt><dd>IT support lead</dd></dl><h2>Keep the morning dispatch moving</h2><p>Make three decisions. Read what happens after each choice, then continue the story. At the end, replay the case to compare a different path.</p><p><strong><a href="#vu23219-dispatch-email">Start the scenario</a></strong></p><p><a href="#vu23219-dispatch-guide">Explore the threat guide</a></p><p>This is a fictional, ungraded learning activity.</p></section>
+<section class="canvas-scene panel" id="vu23219-dispatch-email" tabindex="-1" aria-labelledby="vu23219-dispatch-email-title"><h1 id="vu23219-dispatch-email-title">A familiar supplier asks you to sign in</h1><div style="background:#162e26; color:#ffffff; border-radius:8px; padding:16px 20px; margin:12px 0;"><p><strong>Decision 1 of 3 · 08:42 · The supplier email</strong></p><p>The accounts officer receives an urgent request to confirm a delivery invoice. The message uses the supplier’s name, but the sign-in link points to an unfamiliar domain. The next truck is due to leave in 25 minutes.</p></div><h2>What do you tell the accounts officer to do?</h2><ul><li><p><strong><a href="#vu23219-dispatch-email-choice-1">Verify via a known number and report the email</a></strong><br />Use the contact details you already hold for the supplier.</p></li><li><p><strong><a href="#vu23219-dispatch-email-choice-2">Defer the report until dispatch is quieter</a></strong><br />Leave the message in the inbox while the team handles the morning jobs.</p></li></ul><p><a href="#vu23219-dispatch-start">Return to the scenario overview</a></p></section>
+<section class="canvas-scene panel" id="vu23219-dispatch-email-choice-1" tabindex="-1" aria-labelledby="vu23219-dispatch-email-choice-1-title"><h1 id="vu23219-dispatch-email-choice-1-title">Verify via a known number and report the email</h1><div style="background:#162e26; color:#ffffff; border-radius:8px; padding:16px 20px; margin:12px 0;"><p><strong>Decision 1 of 3 · Consequence</strong></p><p>The supplier confirms the message was fake. Reporting it gives IT a chance to flag similar emails before more staff act.</p></div><div style="background:#edf6ec; border-left:4px solid #24513b; padding:12px 16px; margin:16px 0;"><p><strong>What this teaches you</strong></p><p>Phishing relies on trust and urgency. Independent verification protects credentials and sensitive data.</p></div><p><strong><a href="#vu23219-dispatch-partneralert">Continue to the next decision</a></strong></p><p><a href="#vu23219-dispatch-email">Reconsider this decision</a></p></section>
+<section class="canvas-scene panel" id="vu23219-dispatch-email-choice-2" tabindex="-1" aria-labelledby="vu23219-dispatch-email-choice-2-title"><h1 id="vu23219-dispatch-email-choice-2-title">Defer the report until dispatch is quieter</h1><div style="background:#162e26; color:#ffffff; border-radius:8px; padding:16px 20px; margin:12px 0;"><p><strong>Decision 1 of 3 · Consequence</strong></p><p>A colleague receives the same request and signs in before anyone warns them. A cloud alert then flags unusual activity on that account.</p></div><div style="background:#edf6ec; border-left:4px solid #24513b; padding:12px 16px; margin:16px 0;"><p><strong>What this teaches you</strong></p><p>A delay can give a phishing campaign time to reach other staff. A quick report lets the team act while you verify.</p></div><p><strong><a href="#vu23219-dispatch-accountalert">Continue to the next decision</a></strong></p><p><a href="#vu23219-dispatch-email">Reconsider this decision</a></p></section>
+<section class="canvas-scene panel" id="vu23219-dispatch-partneralert" tabindex="-1" aria-labelledby="vu23219-dispatch-partneralert-title"><h1 id="vu23219-dispatch-partneralert-title">The same message reached another team</h1><div style="background:#162e26; color:#ffffff; border-radius:8px; padding:16px 20px; margin:12px 0;"><p><strong>Decision 2 of 3 · 09:03 · Cloud sign-in alert</strong></p><p>A staff member in purchasing received the message before it was flagged. Monitoring shows an unfamiliar sign-in and unusual access to the cloud dispatch share. Staff say orders still appear normal.</p></div><h2>How do you respond to the alert?</h2><ul><li><p><strong><a href="#vu23219-dispatch-partneralert-choice-1">Contain the account and check the audit trail</a></strong><br />Follow the incident plan, revoke active access and retain relevant logs.</p></li><li><p><strong><a href="#vu23219-dispatch-partneralert-choice-2">Keep dispatch running and review the alert later</a></strong><br />Wait for clearer evidence of an interruption.</p></li></ul><p><a href="#vu23219-dispatch-start">Return to the scenario overview</a></p></section>
+<section class="canvas-scene panel" id="vu23219-dispatch-partneralert-choice-1" tabindex="-1" aria-labelledby="vu23219-dispatch-partneralert-choice-1-title"><h1 id="vu23219-dispatch-partneralert-choice-1-title">Contain the account and check the audit trail</h1><div style="background:#162e26; color:#ffffff; border-radius:8px; padding:16px 20px; margin:12px 0;"><p><strong>Decision 2 of 3 · Consequence</strong></p><p>Access for the affected account is blocked and the incident team has a timeline to investigate. Dispatch can continue using accounts that have been verified.</p></div><div style="background:#edf6ec; border-left:4px solid #24513b; padding:12px 16px; margin:16px 0;"><p><strong>What this teaches you</strong></p><p>Monitoring reveals misuse early. Revoking active sessions and reviewing permissions limits what a compromised account can reach.</p></div><p><strong><a href="#vu23219-dispatch-early">Continue to the next decision</a></strong></p><p><a href="#vu23219-dispatch-partneralert">Reconsider this decision</a></p></section>
+<section class="canvas-scene panel" id="vu23219-dispatch-partneralert-choice-2" tabindex="-1" aria-labelledby="vu23219-dispatch-partneralert-choice-2-title"><h1 id="vu23219-dispatch-partneralert-choice-2-title">Keep dispatch running and review the alert later</h1><div style="background:#162e26; color:#ffffff; border-radius:8px; padding:16px 20px; margin:12px 0;"><p><strong>Decision 2 of 3 · Consequence</strong></p><p>The incident team later confirms that shared files were altered. Several dispatch documents become inaccessible during the morning run.</p></div><div style="background:#edf6ec; border-left:4px solid #24513b; padding:12px 16px; margin:16px 0;"><p><strong>What this teaches you</strong></p><p>A system can look normal while access and data are being misused. Loss of integrity can precede a visible outage.</p></div><p><strong><a href="#vu23219-dispatch-outage">Continue to the next decision</a></strong></p><p><a href="#vu23219-dispatch-partneralert">Reconsider this decision</a></p></section>
+<section class="canvas-scene panel" id="vu23219-dispatch-accountalert" tabindex="-1" aria-labelledby="vu23219-dispatch-accountalert-title"><h1 id="vu23219-dispatch-accountalert-title">A staff account may be compromised</h1><div style="background:#162e26; color:#ffffff; border-radius:8px; padding:16px 20px; margin:12px 0;"><p><strong>Decision 2 of 3 · 09:03 · Cloud sign-in alert</strong></p><p>A colleague reports entering their credentials. Monitoring shows a sign-in from an unfamiliar location and unusual attempts to open the dispatch share. A production supervisor is worried that blocking access will slow the team.</p></div><h2>Which action do you prioritise?</h2><ul><li><p><strong><a href="#vu23219-dispatch-accountalert-choice-1">Contain the account and preserve evidence</a></strong><br />Follow the incident plan, revoke active access and bring in the response lead.</p></li><li><p><strong><a href="#vu23219-dispatch-accountalert-choice-2">Ask for a password reset and close the alert</a></strong><br />Assume the reset resolves the unusual access.</p></li></ul><p><a href="#vu23219-dispatch-start">Return to the scenario overview</a></p></section>
+<section class="canvas-scene panel" id="vu23219-dispatch-accountalert-choice-1" tabindex="-1" aria-labelledby="vu23219-dispatch-accountalert-choice-1-title"><h1 id="vu23219-dispatch-accountalert-choice-1-title">Contain the account and preserve evidence</h1><div style="background:#162e26; color:#ffffff; border-radius:8px; padding:16px 20px; margin:12px 0;"><p><strong>Decision 2 of 3 · Consequence</strong></p><p>You limit further account activity. The incident team still needs to establish which records were accessed before containment.</p></div><div style="background:#edf6ec; border-left:4px solid #24513b; padding:12px 16px; margin:16px 0;"><p><strong>What this teaches you</strong></p><p>A compromised credential threatens confidentiality. Early containment, least privilege and usable logs help limit and assess exposure.</p></div><p><strong><a href="#vu23219-dispatch-early">Continue to the next decision</a></strong></p><p><a href="#vu23219-dispatch-accountalert">Reconsider this decision</a></p></section>
+<section class="canvas-scene panel" id="vu23219-dispatch-accountalert-choice-2" tabindex="-1" aria-labelledby="vu23219-dispatch-accountalert-choice-2-title"><h1 id="vu23219-dispatch-accountalert-choice-2-title">Ask for a password reset and close the alert</h1><div style="background:#162e26; color:#ffffff; border-radius:8px; padding:16px 20px; margin:12px 0;"><p><strong>Decision 2 of 3 · Consequence</strong></p><p>The team has not checked whether existing sessions are still active. Later that morning, dispatch files become inaccessible and some records have been altered.</p></div><div style="background:#edf6ec; border-left:4px solid #24513b; padding:12px 16px; margin:16px 0;"><p><strong>What this teaches you</strong></p><p>Account recovery needs verification. Check active sessions, review what was accessed and make sure other affected systems are contained.</p></div><p><strong><a href="#vu23219-dispatch-outage">Continue to the next decision</a></strong></p><p><a href="#vu23219-dispatch-accountalert">Reconsider this decision</a></p></section>
+<section class="canvas-scene panel" id="vu23219-dispatch-early" tabindex="-1" aria-labelledby="vu23219-dispatch-early-title"><h1 id="vu23219-dispatch-early-title">Dispatch is still running. Can you trust the records?</h1><div style="background:#162e26; color:#ffffff; border-radius:8px; padding:16px 20px; margin:12px 0;"><p><strong>Decision 3 of 3 · 09:26 · Business continuity</strong></p><p>There is no confirmed encryption. The incident lead needs to verify dispatch records and decide how to keep orders moving while the investigation continues.</p></div><h2>What do you recommend?</h2><ul><li><p><strong><a href="#vu23219-dispatch-early-choice-1">Verify records and use the manual dispatch plan where needed</a></strong><br />Brief operations, check critical orders against trusted records and monitor for further activity.</p></li><li><p><strong><a href="#vu23219-dispatch-early-choice-2">Clear the alert and resume normal work immediately</a></strong><br />Treat the absence of encrypted files as enough evidence to stand down.</p></li></ul><p><a href="#vu23219-dispatch-start">Return to the scenario overview</a></p></section>
+<section class="canvas-scene panel" id="vu23219-dispatch-early-choice-1" tabindex="-1" aria-labelledby="vu23219-dispatch-early-choice-1-title"><h1 id="vu23219-dispatch-early-choice-1-title">Verify records and use the manual dispatch plan where needed</h1><div style="background:#162e26; color:#ffffff; border-radius:8px; padding:16px 20px; margin:12px 0;"><p><strong>Decision 3 of 3 · Consequence</strong></p><p>Dispatch continues with a short delay. The team records the checks and holds any order it cannot yet verify.</p></div><div style="background:#edf6ec; border-left:4px solid #24513b; padding:12px 16px; margin:16px 0;"><p><strong>What this teaches you</strong></p><p>A continuity plan supports availability while record validation protects integrity.</p></div><p><strong><a href="#vu23219-dispatch-contained">Read the incident debrief</a></strong></p><p><a href="#vu23219-dispatch-early">Reconsider this decision</a></p></section>
+<section class="canvas-scene panel" id="vu23219-dispatch-early-choice-2" tabindex="-1" aria-labelledby="vu23219-dispatch-early-choice-2-title"><h1 id="vu23219-dispatch-early-choice-2-title">Clear the alert and resume normal work immediately</h1><div style="background:#162e26; color:#ffffff; border-radius:8px; padding:16px 20px; margin:12px 0;"><p><strong>Decision 3 of 3 · Consequence</strong></p><p>Dispatch continues, but staff later have to reconcile orders and recheck which records were exposed. A shipment is paused while they establish its accuracy.</p></div><div style="background:#edf6ec; border-left:4px solid #24513b; padding:12px 16px; margin:16px 0;"><p><strong>What this teaches you</strong></p><p>Restoring normal work requires evidence that critical data and access are trustworthy.</p></div><p><strong><a href="#vu23219-dispatch-trustgap">Read the incident debrief</a></strong></p><p><a href="#vu23219-dispatch-early">Reconsider this decision</a></p></section>
+<section class="canvas-scene panel" id="vu23219-dispatch-outage" tabindex="-1" aria-labelledby="vu23219-dispatch-outage-title"><h1 id="vu23219-dispatch-outage-title">Dispatch files are locked</h1><div style="background:#162e26; color:#ffffff; border-radius:8px; padding:16px 20px; margin:12px 0;"><p><strong>Decision 3 of 3 · 09:26 · Business continuity</strong></p><p>A ransom note appears on the shared drive. The business cannot print current manifests and trucks are waiting. An offline backup exists, but it must be checked before use.</p></div><h2>What do you recommend to the incident lead?</h2><ul><li><p><strong><a href="#vu23219-dispatch-outage-choice-1">Isolate affected systems and verify the offline backup</a></strong><br />Preserve evidence, begin manual dispatch and restore in stages after containment.</p></li><li><p><strong><a href="#vu23219-dispatch-outage-choice-2">Reconnect the share and start an immediate restore</a></strong><br />Prioritise visible recovery before confirming containment or backup integrity.</p></li></ul><p><a href="#vu23219-dispatch-start">Return to the scenario overview</a></p></section>
+<section class="canvas-scene panel" id="vu23219-dispatch-outage-choice-1" tabindex="-1" aria-labelledby="vu23219-dispatch-outage-choice-1-title"><h1 id="vu23219-dispatch-outage-choice-1-title">Isolate affected systems and verify the offline backup</h1><div style="background:#162e26; color:#ffffff; border-radius:8px; padding:16px 20px; margin:12px 0;"><p><strong>Decision 3 of 3 · Consequence</strong></p><p>Operations switches to manual dispatch for urgent jobs. IT tests the backup in an isolated environment and restores verified files in stages.</p></div><div style="background:#edf6ec; border-left:4px solid #24513b; padding:12px 16px; margin:16px 0;"><p><strong>What this teaches you</strong></p><p>Protected, tested backups and a manual work plan reduce downtime. Evidence helps establish what happened and whether data was exposed.</p></div><p><strong><a href="#vu23219-dispatch-recovery">Read the incident debrief</a></strong></p><p><a href="#vu23219-dispatch-outage">Reconsider this decision</a></p></section>
+<section class="canvas-scene panel" id="vu23219-dispatch-outage-choice-2" tabindex="-1" aria-labelledby="vu23219-dispatch-outage-choice-2-title"><h1 id="vu23219-dispatch-outage-choice-2-title">Reconnect the share and start an immediate restore</h1><div style="background:#162e26; color:#ffffff; border-radius:8px; padding:16px 20px; margin:12px 0;"><p><strong>Decision 3 of 3 · Consequence</strong></p><p>The restored files become inaccessible again. More orders miss dispatch and staff must repeat recovery work.</p></div><div style="background:#edf6ec; border-left:4px solid #24513b; padding:12px 16px; margin:16px 0;"><p><strong>What this teaches you</strong></p><p>Fast restoration depends on containment and a known-good backup. Verify both before reconnecting affected systems.</p></div><p><strong><a href="#vu23219-dispatch-disruption">Read the incident debrief</a></strong></p><p><a href="#vu23219-dispatch-outage">Reconsider this decision</a></p></section>
+<section class="canvas-scene panel" id="vu23219-dispatch-contained" tabindex="-1" aria-labelledby="vu23219-dispatch-contained-title"><h1 id="vu23219-dispatch-contained-title">The incident is contained</h1><div style="background:#162e26; color:#ffffff; border-radius:8px; padding:16px 20px; margin:12px 0;"><p><strong>Incident debrief</strong></p><p>Operations continue</p></div><h2>Business impact</h2><p>A short dispatch delay and an investigation into possible data access. Verified records support the morning deliveries.</p><h2>Confidentiality, integrity and availability</h2><p>Confidentiality was threatened by the unfamiliar sign-in. Checking dispatch records protected integrity, and manual work preserved availability.</p><div style="background:#edf6ec; border-left:4px solid #24513b; padding:12px 16px; margin:16px 0;"><p><strong>Reflect on your decisions</strong></p><p>Which decision changed the business outcome most? What control would you put in place before an incident, and which part of the CIA triad would it protect?</p></div><p><strong><a href="#vu23219-dispatch-email">Replay the scenario</a></strong></p><p><a href="#vu23219-dispatch-guide">Review the threat guide</a></p></section>
+<section class="canvas-scene panel" id="vu23219-dispatch-trustgap" tabindex="-1" aria-labelledby="vu23219-dispatch-trustgap-title"><h1 id="vu23219-dispatch-trustgap-title">Orders move with unanswered questions</h1><div style="background:#162e26; color:#ffffff; border-radius:8px; padding:16px 20px; margin:12px 0;"><p><strong>Incident debrief</strong></p><p>Data needs checking</p></div><h2>Business impact</h2><p>A shipment is paused, staff spend time reconciling orders and the incident lead still needs to establish whether information was accessed.</p><h2>Confidentiality, integrity and availability</h2><p>Availability held up, but integrity and confidentiality still needed investigation.</p><div style="background:#edf6ec; border-left:4px solid #24513b; padding:12px 16px; margin:16px 0;"><p><strong>Reflect on your decisions</strong></p><p>Which decision changed the business outcome most? What control would you put in place before an incident, and which part of the CIA triad would it protect?</p></div><p><strong><a href="#vu23219-dispatch-email">Replay the scenario</a></strong></p><p><a href="#vu23219-dispatch-guide">Review the threat guide</a></p></section>
+<section class="canvas-scene panel" id="vu23219-dispatch-recovery" tabindex="-1" aria-labelledby="vu23219-dispatch-recovery-title"><h1 id="vu23219-dispatch-recovery-title">The business recovers in stages</h1><div style="background:#162e26; color:#ffffff; border-radius:8px; padding:16px 20px; margin:12px 0;"><p><strong>Incident debrief</strong></p><p>Controlled recovery</p></div><h2>Business impact</h2><p>Some deliveries run late and the team spends time on recovery. Verified backups and the manual fallback limit the backlog.</p><h2>Confidentiality, integrity and availability</h2><p>Ransomware affected availability. Verifying restored records protects integrity, and log review helps assess possible loss of confidentiality.</p><div style="background:#edf6ec; border-left:4px solid #24513b; padding:12px 16px; margin:16px 0;"><p><strong>Reflect on your decisions</strong></p><p>Which decision changed the business outcome most? What control would you put in place before an incident, and which part of the CIA triad would it protect?</p></div><p><strong><a href="#vu23219-dispatch-email">Replay the scenario</a></strong></p><p><a href="#vu23219-dispatch-guide">Review the threat guide</a></p></section>
+<section class="canvas-scene panel" id="vu23219-dispatch-disruption" tabindex="-1" aria-labelledby="vu23219-dispatch-disruption-title"><h1 id="vu23219-dispatch-disruption-title">Disruption spreads through dispatch</h1><div style="background:#162e26; color:#ffffff; border-radius:8px; padding:16px 20px; margin:12px 0;"><p><strong>Incident debrief</strong></p><p>Extended outage</p></div><h2>Business impact</h2><p>Deliveries are missed, recovery costs rise and customers need updates. Leadership must assess data exposure and any reporting obligations.</p><h2>Confidentiality, integrity and availability</h2><p>Availability was lost, the accuracy of restored files remained uncertain and confidentiality needed assessment.</p><div style="background:#edf6ec; border-left:4px solid #24513b; padding:12px 16px; margin:16px 0;"><p><strong>Reflect on your decisions</strong></p><p>Which decision changed the business outcome most? What control would you put in place before an incident, and which part of the CIA triad would it protect?</p></div><p><strong><a href="#vu23219-dispatch-email">Replay the scenario</a></strong></p><p><a href="#vu23219-dispatch-guide">Review the threat guide</a></p></section>
+<section class="canvas-scene panel" id="vu23219-dispatch-guide" tabindex="-1" aria-labelledby="vu23219-dispatch-guide-title"><h1 id="vu23219-dispatch-guide-title">Threat guide</h1><div style="background:#162e26; color:#ffffff; border-radius:8px; padding:16px 20px; margin:12px 0;"><p><strong>VU23219 · Field guide</strong></p><p>Organised groups can use automation, malware and social engineering in the same incident. Cloud services, mobile devices and remote work create additional points of exposure. Smaller organisations face these risks too.</p></div><h2>How threats reach a business</h2><div style="background:#edf6ec; border-left:4px solid #24513b; padding:12px 16px; margin:16px 0;"><p><strong>Layers of defence</strong></p><p>Training · Monitoring · Backups · Access control</p><p><strong>Threats</strong> &rarr; <strong>Organisation</strong> &rarr; <strong>Business impact</strong></p><p>The same incident can affect systems, data, people and operations. Different controls reduce different parts of the risk.</p></div><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;"><caption>Threats, organisational impact and controls</caption><thead><tr><th scope="col">Threat</th><th scope="col">Organisational impact</th><th scope="col">Defences</th></tr></thead><tbody><tr><th scope="row" style="padding:10px;text-align:left;"><span aria-hidden="true">✉</span> Phishing</th><td style="padding:10px;"><strong>People and accounts</strong><br />A convincing message can trick staff into giving away credentials or sensitive information.</td><td style="padding:10px;"><strong>Training and access control</strong><br />Practise reporting, verify requests and use phishing-resistant MFA.</td></tr><tr><th scope="row" style="padding:10px;text-align:left;"><span aria-hidden="true">▣</span> Ransomware</th><td style="padding:10px;"><strong>Data and operations</strong><br />Files become unusable and dispatch, invoicing or other work can stop. Data theft may also occur.</td><td style="padding:10px;"><strong>Backups and monitoring</strong><br />Protect backups, test restoration and investigate early alerts.</td></tr><tr><th scope="row" style="padding:10px;text-align:left;"><span aria-hidden="true">✳</span> Malware</th><td style="padding:10px;"><strong>Systems and data</strong><br />Malicious software can steal information, change records or damage systems.</td><td style="padding:10px;"><strong>Monitoring and access control</strong><br />Monitor endpoints, patch software and restrict unnecessary privileges.</td></tr><tr><th scope="row" style="padding:10px;text-align:left;"><span aria-hidden="true">◎</span> Insider threat</th><td style="padding:10px;"><strong>People and data</strong><br />A trusted person may misuse access deliberately or expose information by mistake.</td><td style="padding:10px;"><strong>Training and access control</strong><br />Review permissions, log sensitive actions and limit access to what staff need.</td></tr><tr><th scope="row" style="padding:10px;text-align:left;"><span aria-hidden="true">≋</span> Denial of service</th><td style="padding:10px;"><strong>Services and operations</strong><br />A flood of requests can make an online service unavailable to customers and staff.</td><td style="padding:10px;"><strong>Monitoring and traffic protection</strong><br />Monitor availability and agree on mitigation with your service provider.</td></tr></tbody></table></div><h2>The CIA triad</h2><h3>Confidentiality</h3><p>Only authorised people can access information. A stolen account could expose customer and supplier records.</p><h3>Integrity</h3><p>Information stays accurate and protected from unauthorised changes. Tampered dispatch records may send orders to the wrong place.</p><h3>Availability</h3><p>People can use systems and data when needed. Ransomware or denial of service can interrupt essential work.</p><h2>What the business stands to lose</h2><p>An interruption can delay deliveries, increase recovery costs and damage customer trust. Unauthorised access may also require the organisation to assess its reporting obligations. In VU23219, you practise assessing infrastructure, identifying vulnerabilities and choosing controls that reduce the likelihood and impact of incidents.</p><p><a href="#vu23219-dispatch-start">Return to the scenario overview</a></p></section>
 </main>
-<footer><div><strong>Cyber Decisions</strong><span>VU23219 · Cyber threat awareness</span></div><p>Fictional training scenario. No student responses are collected.</p></footer>
-<script>
-const scenarios = [
-  {
-    id: 'dispatch',
-    topic: 'Modern cyber threats',
-    title: 'The Dispatch Breach',
-    description: 'A supplier email arrives just as the morning dispatch gets underway. You’re the person staff turn to when something feels wrong. Decide what to do and see how your choices affect the business.',
-    location: 'Regional Victoria',
-    workplace: 'Wattle Creek Fabrication',
-    role: 'IT support lead',
-    scenes: {
-      email: {
-        number: 1, time: '08:42', label: 'The supplier email', title: 'A familiar supplier asks you to sign in',
-        story: 'The accounts officer receives an urgent request to confirm a delivery invoice. The message uses the supplier’s name, but the sign-in link points to an unfamiliar domain. The next truck is due to leave in 25 minutes.',
-        prompt: 'What do you tell the accounts officer to do?',
-        choices: [
-          {title: 'Verify via a known number and report the email', detail: 'Use the contact details you already hold for the supplier.', next: 'partnerAlert', feedback: 'The supplier confirms the message was fake. Reporting it gives IT a chance to flag similar emails before more staff act.', lesson: 'Phishing relies on trust and urgency. Independent verification protects credentials and sensitive data.'},
-          {title: 'Defer the report until dispatch is quieter', detail: 'Leave the message in the inbox while the team handles the morning jobs.', next: 'accountAlert', feedback: 'A colleague receives the same request and signs in before anyone warns them. A cloud alert then flags unusual activity on that account.', lesson: 'A delay can give a phishing campaign time to reach other staff. A quick report lets the team act while you verify.'}
-        ]
-      },
-      partnerAlert: {
-        number: 2, time: '09:03', label: 'Cloud sign-in alert', title: 'The same message reached another team',
-        story: 'A staff member in purchasing received the message before it was flagged. Monitoring shows an unfamiliar sign-in and unusual access to the cloud dispatch share. Staff say orders still appear normal.',
-        prompt: 'How do you respond to the alert?',
-        choices: [
-          {title: 'Contain the account and check the audit trail', detail: 'Follow the incident plan, revoke active access and retain relevant logs.', next: 'early', feedback: 'Access for the affected account is blocked and the incident team has a timeline to investigate. Dispatch can continue using accounts that have been verified.', lesson: 'Monitoring reveals misuse early. Revoking active sessions and reviewing permissions limits what a compromised account can reach.'},
-          {title: 'Keep dispatch running and review the alert later', detail: 'Wait for clearer evidence of an interruption.', next: 'outage', feedback: 'The incident team later confirms that shared files were altered. Several dispatch documents become inaccessible during the morning run.', lesson: 'A system can look normal while access and data are being misused. Loss of integrity can precede a visible outage.'}
-        ]
-      },
-      accountAlert: {
-        number: 2, time: '09:03', label: 'Cloud sign-in alert', title: 'A staff account may be compromised',
-        story: 'A colleague reports entering their credentials. Monitoring shows a sign-in from an unfamiliar location and unusual attempts to open the dispatch share. A production supervisor is worried that blocking access will slow the team.',
-        prompt: 'Which action do you prioritise?',
-        choices: [
-          {title: 'Contain the account and preserve evidence', detail: 'Follow the incident plan, revoke active access and bring in the response lead.', next: 'early', feedback: 'You limit further account activity. The incident team still needs to establish which records were accessed before containment.', lesson: 'A compromised credential threatens confidentiality. Early containment, least privilege and usable logs help limit and assess exposure.'},
-          {title: 'Ask for a password reset and close the alert', detail: 'Assume the reset resolves the unusual access.', next: 'outage', feedback: 'The team has not checked whether existing sessions are still active. Later that morning, dispatch files become inaccessible and some records have been altered.', lesson: 'Account recovery needs verification. Check active sessions, review what was accessed and make sure other affected systems are contained.'}
-        ]
-      },
-      early: {
-        number: 3, time: '09:26', label: 'Business continuity', title: 'Dispatch is still running. Can you trust the records?',
-        story: 'There is no confirmed encryption. The incident lead needs to verify dispatch records and decide how to keep orders moving while the investigation continues.',
-        prompt: 'What do you recommend?',
-        choices: [
-          {title: 'Verify records and use the manual dispatch plan where needed', detail: 'Brief operations, check critical orders against trusted records and monitor for further activity.', next: 'contained', feedback: 'Dispatch continues with a short delay. The team records the checks and holds any order it cannot yet verify.', lesson: 'A continuity plan supports availability while record validation protects integrity.'},
-          {title: 'Clear the alert and resume normal work immediately', detail: 'Treat the absence of encrypted files as enough evidence to stand down.', next: 'trustGap', feedback: 'Dispatch continues, but staff later have to reconcile orders and recheck which records were exposed. A shipment is paused while they establish its accuracy.', lesson: 'Restoring normal work requires evidence that critical data and access are trustworthy.'}
-        ]
-      },
-      outage: {
-        number: 3, time: '09:26', label: 'Business continuity', title: 'Dispatch files are locked',
-        story: 'A ransom note appears on the shared drive. The business cannot print current manifests and trucks are waiting. An offline backup exists, but it must be checked before use.',
-        prompt: 'What do you recommend to the incident lead?',
-        choices: [
-          {title: 'Isolate affected systems and verify the offline backup', detail: 'Preserve evidence, begin manual dispatch and restore in stages after containment.', next: 'recovery', feedback: 'Operations switches to manual dispatch for urgent jobs. IT tests the backup in an isolated environment and restores verified files in stages.', lesson: 'Protected, tested backups and a manual work plan reduce downtime. Evidence helps establish what happened and whether data was exposed.'},
-          {title: 'Reconnect the share and start an immediate restore', detail: 'Prioritise visible recovery before confirming containment or backup integrity.', next: 'disruption', feedback: 'The restored files become inaccessible again. More orders miss dispatch and staff must repeat recovery work.', lesson: 'Fast restoration depends on containment and a known-good backup. Verify both before reconnecting affected systems.'}
-        ]
-      }
-    },
-    outcomes: {
-      contained: {title: 'The incident is contained', label: 'Operations continue', impact: 'A short dispatch delay and an investigation into possible data access. Verified records support the morning deliveries.', cia: 'Confidentiality was threatened by the unfamiliar sign-in. Checking dispatch records protected integrity, and manual work preserved availability.'},
-      trustGap: {title: 'Orders move with unanswered questions', label: 'Data needs checking', impact: 'A shipment is paused, staff spend time reconciling orders and the incident lead still needs to establish whether information was accessed.', cia: 'Availability held up, but integrity and confidentiality still needed investigation.'},
-      recovery: {title: 'The business recovers in stages', label: 'Controlled recovery', impact: 'Some deliveries run late and the team spends time on recovery. Verified backups and the manual fallback limit the backlog.', cia: 'Ransomware affected availability. Verifying restored records protects integrity, and log review helps assess possible loss of confidentiality.'},
-      disruption: {title: 'Disruption spreads through dispatch', label: 'Extended outage', impact: 'Deliveries are missed, recovery costs rise and customers need updates. Leadership must assess data exposure and any reporting obligations.', cia: 'Availability was lost, the accuracy of restored files remained uncertain and confidentiality needed assessment.'}
-    }
-  }
-];
-
-const activity = document.querySelector('#activity');
-const scenario = scenarios[0];
-const firstScene = Object.keys(scenario.scenes)[0];
-let current = null;
-let history = [];
-let pendingChoice = null;
-let view = 'story';
-
-function showView(next, focus = true) {
-  view = next;
-  document.querySelector('#story').hidden = view !== 'story';
-  document.querySelector('#guide').hidden = view !== 'guide';
-  document.querySelectorAll('nav [data-view]').forEach(button => {
-    if (button.dataset.view === view) button.setAttribute('aria-current', 'page');
-    else button.removeAttribute('aria-current');
-  });
-  if (focus) document.querySelector(view === 'story' ? '#stage-title' : '#guide-title').focus();
-}
-
-function render(focus = true) {
-  if (!current) {
-    activity.innerHTML = `
-      <section class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow">VU23219 <span aria-hidden="true">/</span> INTERACTIVE SCENARIO</p>
-          <h1 id="stage-title" tabindex="-1">${scenario.title}</h1>
-          <p class="intro">${scenario.description}</p>
-          <button type="button" class="primary" data-action="start"><span aria-hidden="true">▶</span> Start scenario</button>
-          <button type="button" class="quiet" data-view="guide">Explore the threat guide</button>
-        </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="rings"><i></i><i></i><i></i></div>
-          <div class="pin pin-mail">✉</div><div class="pin pin-alert">!</div><div class="pin pin-data">▤</div>
-          <div class="factory"><div class="roof"></div><div class="windows"><i></i><i></i><i></i></div><div class="door"></div></div>
-          <div class="art-label"><span></span> WATTLE CREEK FABRICATION</div>
-        </div>
-      </section>
-      <dl class="facts"><div><dt>Workplace</dt><dd>${scenario.workplace}</dd></div><div><dt>Setting</dt><dd>${scenario.location}</dd></div><div><dt>Your role</dt><dd>${scenario.role}</dd></div></dl>
-      <div class="brief"><div><p class="eyebrow">YOUR BRIEF</p><h2>Keep the morning dispatch moving</h2></div><p>Make three decisions as the incident unfolds. After each choice, see what changed and why. At the end, replay the case to compare an alternative path.</p></div>`;
-  } else {
-    const scene = scenario.scenes[current];
-    activity.innerHTML = `<div class="play-layout">${scene ? renderScene(scene) : renderEnding(scenario.outcomes[current])}${renderLog()}</div>`;
-  }
-  if (focus) document.querySelector(pendingChoice ? '#feedback-title' : '#stage-title').focus();
-}
-
-function renderScene(scene) {
-  return `<section class="panel" aria-labelledby="stage-title">
-    <div class="case-bar"><span>${scenario.title}</span><span>Decision ${scene.number} of 3</span></div>
-    <div class="progress" aria-hidden="true">${[1, 2, 3].map(number => `<i class="${number <= scene.number ? 'filled' : ''}"></i>`).join('')}</div>
-    <p class="eyebrow timestamp"><time>${scene.time}</time> / ${scene.label}</p>
-    <h1 id="stage-title" tabindex="-1">${scene.title}</h1>
-    <p class="scene-story">${scene.story}</p>
-    ${pendingChoice ? `
-      <section class="feedback" aria-labelledby="feedback-title">
-        <p class="eyebrow">CONSEQUENCE</p><h2 id="feedback-title" tabindex="-1">${pendingChoice.title}</h2>
-        <p>${pendingChoice.feedback}</p><p class="lesson">${pendingChoice.lesson}</p>
-        <button class="primary" type="button" data-action="continue">Continue</button>
-        <button class="quiet" type="button" data-action="reconsider">Reconsider</button>
-      </section>` : `
-      <h2 class="prompt">${scene.prompt}</h2>
-      <div class="choices">${scene.choices.map((choice, index) => `
-        <button type="button" data-choice="${index}"><span class="choice-letter" aria-hidden="true">${String.fromCharCode(65 + index)}</span><span><strong>${choice.title}</strong><small>${choice.detail}</small></span></button>`).join('')}</div>`}
-  </section>`;
-}
-
-function renderEnding(outcome) {
-  return `<section class="panel ending" aria-labelledby="stage-title">
-    <p class="eyebrow">INCIDENT DEBRIEF / ${outcome.label}</p>
-    <h1 id="stage-title" tabindex="-1">${outcome.title}</h1>
-    <h2>Business impact</h2><p>${outcome.impact}</p>
-    <h2>Confidentiality, integrity and availability</h2><p>${outcome.cia}</p>
-    <div class="reflection"><h2>Reflect on your decisions</h2><p>Which decision changed the business outcome most? What control would you put in place before an incident, and which part of the CIA triad would it protect?</p></div>
-    <button type="button" class="primary" data-action="start">Replay scenario</button>
-    <button type="button" class="quiet" data-view="guide">Review the threat guide</button>
-  </section>`;
-}
-
-function renderLog() {
-  return `<aside class="incident-log" aria-labelledby="log-title">
-    <p class="eyebrow">${scenario.workplace}</p><h2 id="log-title">Incident log</h2>
-    ${history.length ? `<ol>${history.map(entry => `<li><time>${entry.time}</time><strong>${entry.title}</strong><p>${entry.feedback}</p></li>`).join('')}</ol>` : '<p>Your decisions will appear here as the incident unfolds.</p>'}
-    <button type="button" class="quiet" data-action="restart">Return to case overview</button>
-  </aside>`;
-}
-
-function reset(next) {
-  current = next;
-  history = [];
-  pendingChoice = null;
-  render(false);
-  showView('story');
-}
-
-document.addEventListener('click', event => {
-  const button = event.target.closest('button');
-  if (!button) return;
-  if (button.id === 'home') {
-    showView('story');
-    return;
-  }
-  if (button.dataset.view) {
-    showView(button.dataset.view);
-    return;
-  }
-  if (button.dataset.choice !== undefined) {
-    pendingChoice = scenario.scenes[current].choices[Number(button.dataset.choice)];
-    render();
-    return;
-  }
-  switch (button.dataset.action) {
-    case 'start':
-      reset(firstScene);
-      break;
-    case 'restart':
-      reset(null);
-      break;
-    case 'reconsider':
-      pendingChoice = null;
-      render();
-      document.querySelector('.choices button').focus();
-      break;
-    case 'continue':
-      history.push({time: scenario.scenes[current].time, title: pendingChoice.title, feedback: pendingChoice.feedback});
-      current = pendingChoice.next;
-      pendingChoice = null;
-      render();
-      break;
-  }
-});
-
-render(false);
-</script>
 </body>
 </html>
